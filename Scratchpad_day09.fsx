@@ -66,5 +66,4 @@ getInput 9
 
 // part 2
 // getInput 9
-// getTestInput 9
-
+getTestInput 9

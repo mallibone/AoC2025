@@ -1,5 +1,9 @@
 #!/bin/bash
 
+# Always work from the project root (parent of this Setup directory)
+setup_dir="$(cd "$(dirname "$0")" && pwd)"
+cd "$setup_dir/.." || exit 1
+
 # Check if an argument is provided
 if [ -z "$1" ]; then
   echo "Usage: $0 <day_number>"
@@ -13,7 +17,7 @@ x=$(printf "%02d" "$1")
 input_dir="Input"
 test_file="${input_dir}/TestDay${x}.txt"
 day_file="${input_dir}/Day${x}.txt"
-scratchpad_src="Scratchpad_day00.fsx"
+scratchpad_src="Setup/Scratchpad_day00.fsx"
 scratchpad_dest="Scratchpad_day${x}.fsx"
 
 # Check if files already exist
@@ -21,6 +25,8 @@ if [ -e "$test_file" ] || [ -e "$day_file" ] || [ -e "$scratchpad_dest" ]; then
   echo "Warning: One or more files already exist. No action taken."
   exit 1
 fi
+
+mkdir -p "$input_dir"
 
 # Create TestDayx.txt and Dayx.txt
 touch "$test_file" "$day_file"
